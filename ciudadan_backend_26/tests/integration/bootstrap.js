@@ -68,6 +68,7 @@ const UID_TO_TABLE = {
   'api::idempotency-key.idempotency-key': 'idempotency_keys',
   'api::commission-payment.commission-payment': 'commission_payments',
   'api::site-setting.site-setting': 'site_settings',
+  'plugin::users-permissions.user': 'up_users',
 };
 
 /**
@@ -87,7 +88,9 @@ async function cleanTables(strapi, uids) {
 
     try {
       // Usar TRUNCATE CASCADE para limpiar tablas con FKs
-      await strapi.db.connection.raw(`TRUNCATE TABLE "${tableName}" RESTART IDENTITY CASCADE`);
+      // IF EXISTS para evitar error si la tabla no existe (primera ejecución)
+      // RESTART IDENTITY para resetear sequences
+      await strapi.db.connection.raw(`TRUNCATE TABLE IF EXISTS "${tableName}" RESTART IDENTITY CASCADE`);
     } catch (e) {
       // No silenciar errores - fallar explícitamente
       errors.push(`Error truncando tabla ${tableName} (${uid}): ${e.message}`);
