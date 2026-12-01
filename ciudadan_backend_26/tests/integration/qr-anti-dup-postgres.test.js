@@ -79,11 +79,7 @@ test('QR Driver-Membership: canje concurrente misma tarjeta -> solo 1 viaje grat
   assert.equal(finalCard.status, 'scanned', 'Tarjeta debe estar en estado scanned');
 });
 
-<<<<<<< HEAD
-test('QR Driver-Membership: canjes concurrentes diferentes tarjetas -> cada una da 1 viaje', async () => {
-=======
 test('QR Driver-Membership: mismo conductor, DIFERENTES tarjetas -> SOLO 1 viaje (no se acumulan)', async () => {
->>>>>>> origin/feature/taxi-6.0-cooperativismo
   const user = await createTestUser(strapi);
   const driver = await createTestDriver(strapi, user);
   const leaderUser = await createTestUser(strapi, { username: 'leader2' });
@@ -97,11 +93,8 @@ test('QR Driver-Membership: mismo conductor, DIFERENTES tarjetas -> SOLO 1 viaje
   const service = strapi.service('api::driver-membership.driver-membership');
 
   // Canjear las 5 tarjetas concurrentemente (cada una diferente)
-<<<<<<< HEAD
-=======
   // PERO el conductor ya tiene 0 free_trips, el primero exitoso le dará 1
   // Los siguientes DEBEN fallar porque free_trips > 0
->>>>>>> origin/feature/taxi-6.0-cooperativismo
   const promises = qrCards.map(card =>
     service.grantFreeTripByQR(driver.id, card.card_id).catch(e => ({ error: e.message }))
   );
@@ -111,24 +104,13 @@ test('QR Driver-Membership: mismo conductor, DIFERENTES tarjetas -> SOLO 1 viaje
   const successful = results.filter(r => r.success === true).length;
   const failed = results.filter(r => r.error).length;
 
-<<<<<<< HEAD
-  assert.equal(successful, 5, 'Las 5 tarjetas diferentes deben canjearse exitosamente');
-  assert.equal(failed, 0, 'Ninguna debe fallar');
-=======
   assert.equal(successful, 1, 'Solo 1 tarjeta puede canjearse (conductor no puede acumular viajes gratis)');
   assert.equal(failed, 4, 'Las otras 4 deben fallar por "ya tiene un viaje gratis pendiente"');
->>>>>>> origin/feature/taxi-6.0-cooperativismo
 
   // Verificar estado final
   const finalDriver = await strapi.entityService.findOne('api::driver.driver', driver.id);
   const finalLeader = await strapi.entityService.findOne('api::leader.leader', leader.id);
 
-<<<<<<< HEAD
-  assert.equal(finalDriver.free_trips, 5, 'Conductor debe tener 5 viajes gratis');
-  assert.equal(finalLeader.cards_distributed, 5, 'Líder debe haber distribuido 5 tarjetas');
-
-  // Verificar cada tarjeta está scanned
-=======
   assert.equal(finalDriver.free_trips, 1, 'Conductor debe tener exactamente 1 viaje gratis');
   assert.equal(finalLeader.cards_distributed, 1, 'Líder debe haber distribuido exactamente 1 tarjeta');
 
@@ -182,7 +164,6 @@ test('QR Driver-Membership: DIFERENTES conductores, diferentes tarjetas -> cada 
   assert.equal(finalLeader.cards_distributed, 3, 'Líder debe haber distribuido 3 tarjetas');
 
   // Todas las 3 tarjetas deben estar scanned
->>>>>>> origin/feature/taxi-6.0-cooperativismo
   for (const card of qrCards) {
     const finalCard = await strapi.entityService.findOne('api::qr-physical-card.qr-physical-card', card.id);
     assert.equal(finalCard.status, 'scanned', `Tarjeta ${card.card_id} debe estar scanned`);
@@ -191,11 +172,7 @@ test('QR Driver-Membership: DIFERENTES conductores, diferentes tarjetas -> cada 
 
 test('QR Free-Trip-Entitlement: canje concurrente misma tarjeta -> solo 1 entitlement', async () => {
   const user = await createTestUser(strapi);
-<<<<<<< HEAD
-  const leaderUser = await createTestUser(strapi, { username: 'leader3' });
-=======
   const leaderUser = await createTestUser(strapi, { username: 'leader4' });
->>>>>>> origin/feature/taxi-6.0-cooperativismo
   const leader = await createTestLeader(strapi, leaderUser, { kit_cards_received: 100 });
 
   const qrCard = await createTestQrCard(strapi, leader);
@@ -217,11 +194,7 @@ test('QR Free-Trip-Entitlement: canje concurrente misma tarjeta -> solo 1 entitl
 
   // Verificar solo 1 entitlement creado
   const entitlements = await strapi.entityService.findMany('api::free-trip-entitlement.free-trip-entitlement', {
-<<<<<<< HEAD
-    filters: { user: user.id, qr_card: qrCard.id },
-=======
     filters: { usuario: user.id, qr_card_id: qrCard.id },
->>>>>>> origin/feature/taxi-6.0-cooperativismo
   });
   assert.equal(entitlements.length, 1, 'Debe haber exactamente 1 entitlement');
 
@@ -230,15 +203,9 @@ test('QR Free-Trip-Entitlement: canje concurrente misma tarjeta -> solo 1 entitl
   assert.equal(finalCard.status, 'scanned', 'Tarjeta debe estar scanned');
 });
 
-<<<<<<< HEAD
-test('QR Free-Trip-Entitlement: mismo usuario, diferentes tarjetas -> cada una crea entitlement', async () => {
-  const user = await createTestUser(strapi);
-  const leaderUser = await createTestUser(strapi, { username: 'leader4' });
-=======
 test('QR Free-Trip-Entitlement: mismo usuario, DIFERENTES tarjetas -> SOLO 1 entitlement (no se acumulan)', async () => {
   const user = await createTestUser(strapi);
   const leaderUser = await createTestUser(strapi, { username: 'leader5' });
->>>>>>> origin/feature/taxi-6.0-cooperativismo
   const leader = await createTestLeader(strapi, leaderUser, { kit_cards_received: 100 });
 
   // Crear 3 tarjetas QR diferentes
@@ -248,13 +215,9 @@ test('QR Free-Trip-Entitlement: mismo usuario, DIFERENTES tarjetas -> SOLO 1 ent
 
   const service = strapi.service('api::free-trip-entitlement.free-trip-entitlement');
 
-<<<<<<< HEAD
-  // Canjear las 3 tarjetas concurrentemente
-=======
   // Canjear las 3 tarjetas concurrentemente para el MISMO usuario
   // PERO el usuario ya tiene 0 entitlements activos, el primero le dará 1
   // Los siguientes DEBEN fallar porque hasActiveFreeTrip devuelve true
->>>>>>> origin/feature/taxi-6.0-cooperativismo
   const promises = qrCards.map(card =>
     service.grantFreeTripByQR(user.id, card.card_id).catch(e => ({ error: e.message }))
   );
@@ -264,16 +227,6 @@ test('QR Free-Trip-Entitlement: mismo usuario, DIFERENTES tarjetas -> SOLO 1 ent
   const successful = results.filter(r => r.success === true).length;
   const failed = results.filter(r => r.error).length;
 
-<<<<<<< HEAD
-  assert.equal(successful, 3, 'Las 3 tarjetas diferentes deben canjearse');
-  assert.equal(failed, 0);
-
-  // Verificar 3 entitlements creados
-  const entitlements = await strapi.entityService.findMany('api::free-trip-entitlement.free-trip-entitlement', {
-    filters: { user: user.id },
-  });
-  assert.equal(entitlements.length, 3, 'Debe haber 3 entitlements');
-=======
   assert.equal(successful, 1, 'Solo 1 tarjeta puede canjearse (usuario no puede acumular viajes gratis)');
   assert.equal(failed, 2, 'Las otras 2 deben fallar por "ya tiene un viaje gratis pendiente"');
 
@@ -328,17 +281,12 @@ test('QR Free-Trip-Entitlement: DIFERENTES usuarios, diferentes tarjetas -> cada
     const finalCard = await strapi.entityService.findOne('api::qr-physical-card.qr-physical-card', card.id);
     assert.equal(finalCard.status, 'scanned', `Tarjeta ${card.card_id} debe estar scanned`);
   }
->>>>>>> origin/feature/taxi-6.0-cooperativismo
 });
 
 test('QR: conductor con viaje gratis pendiente NO puede canjear otro', async () => {
   const user = await createTestUser(strapi);
   const driver = await createTestDriver(strapi, user, { free_trips: 1 }); // Ya tiene 1
-<<<<<<< HEAD
-  const leaderUser = await createTestUser(strapi, { username: 'leader5' });
-=======
   const leaderUser = await createTestUser(strapi, { username: 'leader7' });
->>>>>>> origin/feature/taxi-6.0-cooperativismo
   const leader = await createTestLeader(strapi, leaderUser);
   const qrCard = await createTestQrCard(strapi, leader);
 
@@ -353,11 +301,7 @@ test('QR: conductor con viaje gratis pendiente NO puede canjear otro', async () 
 test('QR: tarjeta ya escaneada NO puede usarse de nuevo', async () => {
   const user = await createTestUser(strapi);
   const driver = await createTestDriver(strapi, user);
-<<<<<<< HEAD
-  const leaderUser = await createTestUser(strapi, { username: 'leader6' });
-=======
   const leaderUser = await createTestUser(strapi, { username: 'leader8' });
->>>>>>> origin/feature/taxi-6.0-cooperativismo
   const leader = await createTestLeader(strapi, leaderUser);
   const qrCard = await createTestQrCard(strapi, leader, { status: 'scanned' }); // Ya escaneada
 
@@ -372,11 +316,7 @@ test('QR: tarjeta ya escaneada NO puede usarse de nuevo', async () => {
 test('QR: líder sin tarjetas disponibles NO permite canje', async () => {
   const user = await createTestUser(strapi);
   const driver = await createTestDriver(strapi, user);
-<<<<<<< HEAD
-  const leaderUser = await createTestUser(strapi, { username: 'leader7' });
-=======
   const leaderUser = await createTestUser(strapi, { username: 'leader9' });
->>>>>>> origin/feature/taxi-6.0-cooperativismo
   const leader = await createTestLeader(strapi, leaderUser, {
     kit_cards_received: 10,
     cards_distributed: 10, // Ya distribuyó todas
@@ -394,11 +334,7 @@ test('QR: líder sin tarjetas disponibles NO permite canje', async () => {
 test('QR: líder sin kit comprado NO permite canje', async () => {
   const user = await createTestUser(strapi);
   const driver = await createTestDriver(strapi, user);
-<<<<<<< HEAD
-  const leaderUser = await createTestUser(strapi, { username: 'leader8' });
-=======
   const leaderUser = await createTestUser(strapi, { username: 'leader10' });
->>>>>>> origin/feature/taxi-6.0-cooperativismo
   const leader = await createTestLeader(strapi, leaderUser, { kit_purchased: false });
   const qrCard = await createTestQrCard(strapi, leader);
 
@@ -413,11 +349,7 @@ test('QR: líder sin kit comprado NO permite canje', async () => {
 test('QR: líder inactivo NO permite canje', async () => {
   const user = await createTestUser(strapi);
   const driver = await createTestDriver(strapi, user);
-<<<<<<< HEAD
-  const leaderUser = await createTestUser(strapi, { username: 'leader9' });
-=======
   const leaderUser = await createTestUser(strapi, { username: 'leader11' });
->>>>>>> origin/feature/taxi-6.0-cooperativismo
   const leader = await createTestLeader(strapi, leaderUser, { status: 'inactive' });
   const qrCard = await createTestQrCard(strapi, leader);
 
@@ -427,8 +359,6 @@ test('QR: líder inactivo NO permite canje', async () => {
 
   assert.ok(result.error, 'Debe fallar');
   assert.match(result.error, /inactiv|no está activo/, 'Error debe mencionar líder inactivo');
-<<<<<<< HEAD
-=======
 });
 
 test('QR Free-Trip-Entitlement: usuario con entitlement pendiente NO puede canjear otro', async () => {
@@ -459,5 +389,4 @@ test('QR Free-Trip-Entitlement: usuario con entitlement pendiente NO puede canje
 
   assert.ok(result.error, 'Debe fallar');
   assert.match(result.error, /ya tiene un viaje gratis/, 'Error debe mencionar viaje pendiente');
->>>>>>> origin/feature/taxi-6.0-cooperativismo
 });
