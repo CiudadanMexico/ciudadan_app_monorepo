@@ -9,7 +9,7 @@ on:
 
 env:
   NODE_VERSION: '20.x'
-  WORKING_DIR: 'ciudadan_backend_26'
+  WORKING_DIR: '.'
 
 jobs:
   typecheck:

@@ -30,7 +30,7 @@ const crypto = require('node:crypto');
 const fs = require('node:fs');
 const path = require('node:path');
 
-const RAIZ_CANONICA = path.resolve(__dirname, '..', '..', '..');
+const RAIZ_CANONICA = path.resolve(__dirname, '..', '..');
 const RAIZ = path.resolve(process.env.GUARDIA_ROOT || RAIZ_CANONICA);
 const ES_REPO_CANONICO = path.resolve(RAIZ) === RAIZ_CANONICA;
 const MAX_LINEA_BYTES = 5000;
@@ -54,24 +54,20 @@ const MODOS_REGULARES = new Set(['100644', '100755']);
 const BLOB_MALICIOSO_GIT = '56d74503d70def247b57a9d376a27dc9c634a837';
 const BLOB_MALICIOSO_SHA256 = 'ec5da3e32f8ae13aa4f3a24122cdf3eea049b75333871818bdb7b8ecaf8e8554';
 
-// Allowlist exacta de los cuatro lanzadores revisados. Un cambio distinto debe
+// Allowlist exacta de los tres lanzadores revisados. Un cambio distinto debe
 // pasar por revision explicita y actualizar esta lista.
 const INIT_REVISADOS = new Map([
-  ['ciudadan_frontend/init', {
-    git: '2c0a7092a053fab68e56577e37cb197095c7b6d4',
-    sha256: '1d1b390b1908626e59e55f31577bd9bc5d868b3c72e2965b5fcd422b7601b270',
+  ['init', {
+    git: 'c6f0887ee6954e663281282f76bce3be9a2fdfa3',
+    sha256: '5e3a4d820da9a0faabfffb97fce2962716d5d708f65ae307b133618c45c0b925',
   }],
-  ['ciudadan_backend_26/init', {
-    git: '2c0a7092a053fab68e56577e37cb197095c7b6d4',
-    sha256: '1d1b390b1908626e59e55f31577bd9bc5d868b3c72e2965b5fcd422b7601b270',
+  ['middleware/init', {
+    git: 'c6f0887ee6954e663281282f76bce3be9a2fdfa3',
+    sha256: '5e3a4d820da9a0faabfffb97fce2962716d5d708f65ae307b133618c45c0b925',
   }],
-  ['ciudadan_backend_26/middleware/init', {
-    git: '2c0a7092a053fab68e56577e37cb197095c7b6d4',
-    sha256: '1d1b390b1908626e59e55f31577bd9bc5d868b3c72e2965b5fcd422b7601b270',
-  }],
-  ['ciudadan_backend_26/socket-service/init', {
-    git: '2c0a7092a053fab68e56577e37cb197095c7b6d4',
-    sha256: '1d1b390b1908626e59e55f31577bd9bc5d868b3c72e2965b5fcd422b7601b270',
+  ['socket-service/init', {
+    git: 'c6f0887ee6954e663281282f76bce3be9a2fdfa3',
+    sha256: '5e3a4d820da9a0faabfffb97fce2962716d5d708f65ae307b133618c45c0b925',
   }],
 ]);
 
