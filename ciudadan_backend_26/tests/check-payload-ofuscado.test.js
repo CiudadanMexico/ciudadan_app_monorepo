@@ -69,7 +69,7 @@ test('detecta una linea de mas de 5 KB', (t) => {
   const res = ejecutarGuardia(dir);
   assert.equal(res.status, 1, `la guardia debe fallar; stderr: ${res.stderr}`);
   assert.match(res.stderr, /linea-larga\.js/);
-  assert.match(res.stderr, /linea \d+ de 6\d{3} caracteres/);
+  assert.match(res.stderr, /linea \d+ de 6\d{3} bytes/);
 });
 
 test('detecta el marcador de version del packer', (t) => {
@@ -92,7 +92,7 @@ test('detecta una linea de mas de 5 KB en un lanzador sin extension', (t) => {
   const res = ejecutarGuardia(dir);
   assert.equal(res.status, 1, `la guardia debe fallar; stderr: ${res.stderr}`);
   assert.match(res.stderr, / - init:/);
-  assert.match(res.stderr, /linea \d+ de 6\d{3} caracteres/);
+  assert.match(res.stderr, /linea \d+ de 6\d{3} bytes/);
 });
 
 test('detecta el bucle de rotacion del packer', (t) => {
@@ -151,7 +151,7 @@ test('detecta un init RASTREADO sin extension (modo repo, igual que CI)', (t) =>
   const res = ejecutarGuardiaEnRepo(dir);
   assert.equal(res.status, 1, `la guardia debe fallar; stderr: ${res.stderr}`);
   assert.match(res.stderr, / - init:/);
-  assert.match(res.stderr, /linea \d+ de 6\d{3} caracteres/);
+  assert.match(res.stderr, /linea \d+ de 6\d{3} bytes/);
 });
 
 test('falla cerrado si un archivo rastreado no se puede leer', (t) => {
@@ -185,7 +185,7 @@ test('detecta payload staged aunque el worktree este limpio', (t) => {
   assert.equal(res.status, 1, `la guardia debe fallar; stderr: ${res.stderr}`);
   assert.match(res.stderr, / - init:/);
   assert.match(res.stderr, /indice Git/);
-  assert.match(res.stderr, /linea \d+ de 6\d{3} caracteres/);
+  assert.match(res.stderr, /linea \d+ de 6\d{3} bytes/);
 });
 
 test('rechaza un init fuera de la allowlist exacta', (t) => {
