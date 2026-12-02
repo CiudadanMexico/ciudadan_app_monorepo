@@ -167,7 +167,7 @@ test('falla cerrado si un archivo rastreado no se puede leer', (t) => {
   const res = ejecutarGuardiaEnRepo(dir);
   assert.equal(res.status, 1, `la guardia debe fallar; stderr: ${res.stderr}`);
   assert.match(res.stderr, / - init:/);
-  assert.match(res.stderr, /archivo rastreado ausente o no legible/);
+  assert.match(res.stderr, /archivo rastreado no legible \(ENOENT\) en worktree/);
 });
 
 test('detecta payload staged aunque el worktree este limpio', (t) => {
@@ -201,20 +201,21 @@ test('rechaza un init fuera de la allowlist exacta', (t) => {
   const res = ejecutarGuardiaEnRepo(dir);
   assert.equal(res.status, 1, `la guardia debe fallar; stderr: ${res.stderr}`);
   assert.match(res.stderr, / - ciudadan_frontend\/init:/);
-  assert.match(res.stderr, /no coincide con el blob limpio allowlisted/);
+  assert.match(res.stderr, /fuera de la allowlist exacta de rutas/);
 });
 
 test('rechaza un init en una ruta fuera de la allowlist', (t) => {
   const dir = temporal();
   t.after(() => fs.rmSync(dir, { recursive: true, force: true }));
   spawnSync('git', ['init', '-q', dir], { encoding: 'utf8' });
-  fs.writeFileSync(path.join(dir, 'init'), '// inocuo pero no allowlisted\n', 'utf8');
-  const add = spawnSync('git', ['-C', dir, 'add', 'init'], { encoding: 'utf8' });
+  fs.mkdirSync(path.join(dir, 'scripts'), { recursive: true });
+  fs.writeFileSync(path.join(dir, 'scripts', 'init'), '// inocuo pero no allowlisted\n', 'utf8');
+  const add = spawnSync('git', ['-C', dir, 'add', 'scripts/init'], { encoding: 'utf8' });
   assert.equal(add.status, 0, `git add fallo: ${add.stderr}`);
 
   const res = ejecutarGuardiaEnRepo(dir);
   assert.equal(res.status, 1, `la guardia debe fallar; stderr: ${res.stderr}`);
-  assert.match(res.stderr, / - init:/);
+  assert.match(res.stderr, / - scripts\/init:/);
   assert.match(res.stderr, /init fuera de la allowlist exacta de rutas/);
 });
 
