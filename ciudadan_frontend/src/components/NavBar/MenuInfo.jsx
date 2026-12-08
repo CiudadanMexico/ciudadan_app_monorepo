@@ -1,5 +1,6 @@
 import React from 'react';
 import { useNavigate } from 'react-router-dom';
+import manifiestosImage from '../../assets/topbarmenu/manifiestos.svg';
 import '../../styles/NotificationsMenu.css';
 import '../../styles/MenuInfo.css';
 import wikiImage from '../../assets/wikiciudadan.png'; 
@@ -15,6 +16,7 @@ const MenuInfo = ({ handleLogout, isOpen, onClose, onLogout, containerRef, setIs
   const items = [
     { href: "/", img: logoImage, alt: "Presentación", label: "Presentación" },
     { href: "/info/quienes", img: quienesImage, alt: "¿Quiénes Somos?", label: "¿Quiénes Somos?" },
+    { href: "/manifiestos", img: manifiestosImage, alt: "Manifiestos", label: "Manifiestos" },
     { href: "/wiki", img: wikiImage, alt: "Wiki Ciudadan.org", label: "Wiki", target: "_blank" },
     { href: "/wiki/faq", img: contactImage, alt: "Preguntas Frecuentes", label: "Preguntas Frecuentes" },
     { href: "/wiki/ayuda", img: helpImage, alt: "Ayuda", label: "Ayuda" },

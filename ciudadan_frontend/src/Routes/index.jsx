@@ -100,6 +100,7 @@ import ConfiguracionTienda from '../Pages/MarketPlace/ConfiguracionTienda.jsx';
 import EliminarProducto from '../Pages/MarketPlace/EliminarProducto.jsx';
 
 import QuienesSomos from '../Pages/Info/QuienesSomos.jsx';
+import Manifiestos from '../Pages/Info/Manifiestos/index.jsx';
 import PreguntasFrecuentes from '../Pages/Info/PreguntasFrecuentes.jsx';
 import EventosPage from '../components/Eventos/index.jsx';
 import Evento from '../Pages/Eventos/Evento.jsx';
@@ -1111,6 +1112,8 @@ const Rutas = () => {
       />
 
     {/* Info / Wiki / Help */}
+    <Route path='/manifiestos' element={<Manifiestos />} />
+    <Route path='/manifiestos/:libro/:idioma' element={<Manifiestos />} />
     {/* /wiki redirige a la wiki principal (main) */}
     <Route
       path='/wiki'

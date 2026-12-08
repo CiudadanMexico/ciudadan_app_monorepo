@@ -1,0 +1,160 @@
+[
+  {
+    "id": "citocracia",
+    "label": "Publicación principal",
+    "title": "Citocracia y Cooperativismo 6.0",
+    "subtitle": "Ni capitalismo ni socialismo: un manifiesto urgente ante el imperialismo y los poderes hegemónicos en tiempos de inteligencia artificial.",
+    "author": "Abraham Yisus Urbina Ziat [ayisus]",
+    "description": "Una propuesta de organización económica y política basada en la cooperación, la democracia directa, la soberanía digital y el conocimiento abierto. Explora cómo las comunidades pueden construir sus propios medios de producción, confederarse y recuperar capacidad de decisión en la era de la inteligencia artificial.",
+    "back": "portadas/citocracia-reverso.webp",
+    "multilingual": true,
+    "editions": [
+      {
+        "lang": "es",
+        "label": "Español",
+        "title": "Citocracia y Cooperativismo 6.0",
+        "pdf": "pdf/citocracia-es.pdf",
+        "cover": "portadas/citocracia-es.webp",
+        "pages": 130,
+        "bytes": 17043874,
+        "dir": "ltr",
+        "sha256": "df2257ff8ba45c58bb80cc67ff315fbf4fd3d58c68333bfad26a2a6447ad6ac0"
+      }
+    ]
+  },
+  {
+    "id": "mexico-independiente",
+    "label": "Segunda parte · México",
+    "title": "Manifiesto México Independiente 2027",
+    "subtitle": "La independencia también se construye.",
+    "author": "",
+    "description": "La dimensión política de la propuesta en México: participación ciudadana, organización colectiva y candidaturas verdaderamente independientes. Una invitación a conocer el proyecto Independientes.mx y participar en la vida pública.",
+    "cover": "portadas/independientes.webp",
+    "multilingual": false,
+    "editions": [],
+    "external": "https://independientes.mx/",
+    "back": "portadas/independientes-reverso.webp"
+  },
+  {
+    "id": "la-mentira-que-manda",
+    "label": "Ensayo complementario",
+    "title": "La mentira que manda",
+    "subtitle": "Un modelo de delegación de decisiones, manipulación informativa y distorsión de la voluntad colectiva.",
+    "author": "ChatGPT · Planteamiento inicial y aportaciones: Abraham Urbina Ziat [Ayisus]",
+    "description": "¿De qué sirve distribuir el derecho a decidir si la información sobre la que decidimos sigue concentrada? Un ensayo que examina modelos de gobernanza, delegación y control informativo mediante ejemplos, razonamiento matemático y escenarios de decisión colectiva. El apéndice documenta las aportaciones humanas al manuscrito.",
+    "back": "portadas/mentira-reverso.webp",
+    "multilingual": true,
+    "editions": [
+      {
+        "lang": "es",
+        "label": "Español",
+        "title": "La mentira que manda",
+        "pdf": "pdf/la-mentira-que-manda-es.pdf",
+        "cover": "portadas/la-mentira-que-manda-es.webp",
+        "pages": 201,
+        "bytes": 20139268,
+        "dir": "ltr",
+        "sha256": "e1491480ee71e68f92fd29a33d873312eda588afdbf7568cd781a989ca8aaa56"
+      },
+      {
+        "lang": "en",
+        "label": "English",
+        "title": "The Lie That Rules",
+        "pdf": "pdf/la-mentira-que-manda-en.pdf",
+        "cover": "portadas/la-mentira-que-manda-en.webp",
+        "pages": 181,
+        "bytes": 19447384,
+        "dir": "ltr",
+        "sha256": "00e0f0851ea7c8a84f29ace0e24784cff557e2048c56dc3841ed9f6a5edb4969"
+      },
+      {
+        "lang": "pt-BR",
+        "label": "Português (Brasil)",
+        "title": "A mentira que manda",
+        "pdf": "pdf/la-mentira-que-manda-pt-BR.pdf",
+        "cover": "portadas/la-mentira-que-manda-pt-BR.webp",
+        "pages": 186,
+        "bytes": 19594780,
+        "dir": "ltr",
+        "sha256": "9cb39b3c22bfdd77590bf6c21a3037595639b117060ecac4fb6690d8d11dfe89"
+      },
+      {
+        "lang": "fr",
+        "label": "Français",
+        "title": "Le mensonge qui gouverne",
+        "pdf": "pdf/la-mentira-que-manda-fr.pdf",
+        "cover": "portadas/la-mentira-que-manda-fr.webp",
+        "pages": 190,
+        "bytes": 19736089,
+        "dir": "ltr",
+        "sha256": "da2e5dc78139763f6ca5f38e72af8a122406cf03a7f59c1b4a6ff75db4c685bb"
+      },
+      {
+        "lang": "de",
+        "label": "Deutsch",
+        "title": "Die Lüge, die regiert",
+        "pdf": "pdf/la-mentira-que-manda-de.pdf",
+        "cover": "portadas/la-mentira-que-manda-de.webp",
+        "pages": 197,
+        "bytes": 20102613,
+        "dir": "ltr",
+        "sha256": "bf036f93909588277175ab7d42763c50120d137c8b26fb336345168c19b6f6b6"
+      },
+      {
+        "lang": "it",
+        "label": "Italiano",
+        "title": "La menzogna che governa",
+        "pdf": "pdf/la-mentira-que-manda-it.pdf",
+        "cover": "portadas/la-mentira-que-manda-it.webp",
+        "pages": 184,
+        "bytes": 19506209,
+        "dir": "ltr",
+        "sha256": "70978c32e6ae9aba6fa4666a5b97050d74749230fd598e0dbc455915966f0634"
+      },
+      {
+        "lang": "ru",
+        "label": "Русский",
+        "title": "Ложь, которая правит",
+        "pdf": "pdf/la-mentira-que-manda-ru.pdf",
+        "cover": "portadas/la-mentira-que-manda-ru.webp",
+        "pages": 198,
+        "bytes": 20071056,
+        "dir": "ltr",
+        "sha256": "2205eeea5d26778eb3c854ed0aad16607ca22bbe75884acb0b7d136e9746177a"
+      },
+      {
+        "lang": "zh-Hans",
+        "label": "简体中文",
+        "title": "掌权的谎言",
+        "pdf": "pdf/la-mentira-que-manda-zh-Hans.pdf",
+        "cover": "portadas/la-mentira-que-manda-zh-Hans.webp",
+        "pages": 218,
+        "bytes": 25033555,
+        "dir": "ltr",
+        "sha256": "7ecdea6bf33449bb5db72bb66887559c2942cb67a333b1e9ba30b6ef2389edcf"
+      },
+      {
+        "lang": "ar",
+        "label": "العربية",
+        "title": "الكذبة التي تحكم",
+        "pdf": "pdf/la-mentira-que-manda-ar.pdf",
+        "cover": "portadas/la-mentira-que-manda-ar.webp",
+        "pages": 252,
+        "bytes": 20930804,
+        "dir": "rtl",
+        "sha256": "fb8f7caf20f7cd20c8e1f842a63e20f7bde7b9eadcd9753de0cd0b41d83ca584"
+      },
+      {
+        "lang": "he",
+        "label": "עברית",
+        "title": "השקר ששולט",
+        "pdf": "pdf/la-mentira-que-manda-he.pdf",
+        "cover": "portadas/la-mentira-que-manda-he.webp",
+        "pages": 200,
+        "bytes": 18053473,
+        "dir": "rtl",
+        "sha256": "6cd1a20e9fb87fb80a904361a110d7d0f43592d9526ae19fb043b6cb8c6ff892"
+      }
+    ]
+  }
+]

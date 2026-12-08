@@ -83,7 +83,7 @@ const NavBar = ({ SetIsMenuOpen, siteSection }) => {
   const [isRightSidebarOpen, setIsRightSidebarOpen] = useState(false);
   const [isSharePopupOpen, setIsSharePopupOpen] = useState(false);
   const location = useLocation();
-  const isHomeOrInfo = location.pathname === '/' || location.pathname.startsWith('/info/');
+  const isHomeOrInfo = location.pathname === '/' || location.pathname.startsWith('/info/') || location.pathname === '/manifiestos' || location.pathname.startsWith('/manifiestos/');
   const isCommunityShell = location.pathname.startsWith('/comunidad');
   const communityScreenKey = useMemo(() => {
     const segments = location.pathname.split('/').filter(Boolean);
