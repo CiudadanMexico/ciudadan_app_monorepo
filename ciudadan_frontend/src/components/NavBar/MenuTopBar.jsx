@@ -1,5 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
+import manifiestosImage from '../../assets/topbarmenu/manifiestos.svg';
 
 import './MenuTopBar.css';
 
@@ -22,6 +23,7 @@ const DEFAULT_ITEMS = [
   { href: "/hackabot", img: ciudadanRosaImage, alt: "Hackabot Universitario", label: "Hackabot" },
   { href: "/", img: ciudadanRosaImage, alt: "Presentación", label: "Presentación" },
   { href: "/info/quienes", img: quienesImage, alt: "¿Quiénes Somos?", label: "¿Quiénes Somos?" },
+  { href: "/manifiestos", img: manifiestosImage, alt: "Manifiestos", label: "Manifiestos" },
   { href: "/wiki", img: wikiImage, alt: "Wiki Ciudadan.org", label: "Wiki", target: "_blank" },
   { href: "/wiki/faq", img: faqImage, alt: "Preguntas Frecuentes", label: "Preguntas Frecuentes", target: "_blank" },
   { href: "/wiki/ayuda", img: ayudaImage, alt: "Ayuda", label: "Ayuda", target: "_blank" },
