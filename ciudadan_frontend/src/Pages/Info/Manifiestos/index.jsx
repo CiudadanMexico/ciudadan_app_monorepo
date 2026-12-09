@@ -1,5 +1,5 @@
-import React, { useEffect, useState } from 'react';
-import { Link as RouterLink, useParams, useNavigate } from 'react-router-dom';
+import React, { useEffect, useLayoutEffect, useState } from 'react';
+import { Link as RouterLink, useParams, useNavigate, useLocation } from 'react-router-dom';
 import { Capacitor } from '@capacitor/core';
 import { Alert, Box, Button, Card, Chip, Container, FormControl, InputLabel, MenuItem, Select, Stack, Typography } from '@mui/material';
 import MenuBookRoundedIcon from '@mui/icons-material/MenuBookRounded';
@@ -9,6 +9,7 @@ import ArrowBackRoundedIcon from '@mui/icons-material/ArrowBackRounded';
 import catalogo from './catalogo.json';
 
 const RUTA = '/manifiestos';
+const anclaLibro = (id) => id === 'mexico-independiente' ? 'independientes' : id;
 const BASE_WEB = 'https://www.ciudadan.org';
 const BASE_PUBLICA = (process.env.PUBLIC_URL || '').replace(/\/$/, '');
 const recurso = (ruta) => `${Capacitor.isNativePlatform() ? BASE_WEB : BASE_PUBLICA}/publicaciones/${ruta}`;
@@ -38,7 +39,7 @@ function Portada({ libro, edicion, destacada }) {
   useEffect(() => setReverso(false), [edicion?.lang]);
   const imagen = reverso && libro.back ? libro.back : edicion?.cover || libro.cover;
   return <Stack spacing={1} alignItems="center" sx={{ minWidth: 0 }}>
-    {imagen && <Box component="img" src={recurso(imagen)} alt={`${reverso ? 'Contraportada' : 'Portada'} de ${edicion?.title || libro.title}`} loading={destacada ? 'eager' : 'lazy'} sx={{ width: '100%', maxWidth: destacada ? 310 : 190, maxHeight: destacada ? 460 : 290, objectFit: 'contain', borderRadius: 1, boxShadow: '0 12px 30px #0006' }} />}
+    {imagen && <Box component="img" src={recurso(imagen)} alt={`${reverso ? 'Contraportada' : 'Portada'} de ${edicion?.title || libro.title}`} loading={destacada ? 'eager' : 'lazy'} sx={{ width: '100%', maxWidth: destacada ? 310 : 190, aspectRatio: '2 / 3', maxHeight: destacada ? 460 : 290, objectFit: 'contain', borderRadius: 1, boxShadow: '0 12px 30px #0006' }} />}
     {libro.back && <Button size="small" onClick={() => setReverso(!reverso)} sx={{ color: tenue, textTransform: 'none' }}>{reverso ? 'Ver portada' : 'Ver contraportada'}</Button>}
   </Stack>;
 }
@@ -46,7 +47,7 @@ function Portada({ libro, edicion, destacada }) {
 function Ficha({ libro, destacada = false }) {
   const [idioma, setIdioma] = useState(libro.editions[0]?.lang || 'es');
   const edicion = libro.editions.find((e) => e.lang === idioma) || libro.editions[0];
-  return <Card component="article" sx={{ ...panel, p: { xs: 2.5, md: destacada ? 4.5 : 3 } }}>
+  return <Card component="article" id={anclaLibro(libro.id)} sx={{ ...panel, scrollMarginTop: { xs: 110, md: 140 }, p: { xs: 2.5, md: destacada ? 4.5 : 3 } }}>
     <Box sx={{ display: 'grid', gridTemplateColumns: { xs: '1fr', sm: destacada ? 'minmax(180px, 310px) minmax(0,1fr)' : 'minmax(130px, 190px) minmax(0,1fr)' }, gap: { xs: 2.5, md: destacada ? 5 : 3 }, alignItems: 'center' }}>
       <Portada libro={libro} edicion={edicion} destacada={destacada} />
       <Stack spacing={1.8} sx={{ minWidth: 0 }}>
@@ -63,6 +64,7 @@ function Ficha({ libro, destacada = false }) {
             <Button component={RouterLink} to={lector(libro, edicion)} variant="contained" startIcon={<MenuBookRoundedIcon />} sx={principal}>Leer en línea</Button>
             <Button component="a" href={recurso(edicion.pdf)} download={edicion.pdf.split('/').pop()} variant="outlined" startIcon={<DownloadRoundedIcon />} sx={acciones}>Descargar PDF</Button>
           </Stack>
+          {libro.external && <Button component="a" href={libro.external} target="_blank" rel="noopener noreferrer" endIcon={<OpenInNewRoundedIcon />} sx={{ ...acciones, alignSelf: 'flex-start' }}>Conoce Independientes.mx</Button>}
         </> : <>
           <Typography variant="body2" sx={{ color: '#e6bb78' }}>Edición completa pendiente de incorporación.</Typography>
           <Button component="a" href={libro.external} target="_blank" rel="noopener noreferrer" endIcon={<OpenInNewRoundedIcon />} variant="outlined" sx={{ ...acciones, alignSelf: 'flex-start' }}>Conoce Independientes.mx</Button>
@@ -97,6 +99,17 @@ function Visor({ libro, edicion }) {
 
 export default function Manifiestos() {
   const { libro: slug, idioma } = useParams();
+  const { hash, search } = useLocation();
+  useLayoutEffect(() => {
+    if (slug) return;
+    const requested = hash.slice(1) || new URLSearchParams(search).get('obra');
+    const targetId = requested === 'mexico-independiente' ? 'independientes' : requested;
+    if (!targetId || !catalogo.some((b) => anclaLibro(b.id) === targetId)) return;
+    const move = () => document.getElementById(targetId)?.scrollIntoView({ block: 'start', behavior: 'instant' });
+    move();
+    const frame = window.requestAnimationFrame(move);
+    return () => window.cancelAnimationFrame(frame);
+  }, [slug, hash, search]);
   const libro = catalogo.find((b) => b.id === slug);
   const edicion = libro?.editions.find((e) => e.lang === idioma);
   useEffect(() => {
