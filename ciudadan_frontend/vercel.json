@@ -3,11 +3,117 @@
   "cleanUrls": false,
   "trailingSlash": false,
   "rewrites": [
-    { "source": "/static/(.*)", "destination": "/static/$1" },
-    { "source": "/social/(.*)", "destination": "/social/$1" },
-    { "source": "/manifest.json", "destination": "/manifest.json" },
-    { "source": "/favicon.ico", "destination": "/favicon.ico" },
-    { "source": "/robots.txt", "destination": "/robots.txt" },
-    { "source": "/(.*)", "destination": "/index.html" }
-  ]
+    {
+      "source": "/manifiestos",
+      "has": [
+        {
+          "type": "query",
+          "key": "obra",
+          "value": "independientes"
+        }
+      ],
+      "destination": "/social/manifiestos/independientes.html"
+    },
+    {
+      "source": "/manifiestos",
+      "destination": "/social/manifiestos/biblioteca.html"
+    },
+    {
+      "source": "/manifiestos/citocracia/es",
+      "destination": "/social/manifiestos/citocracia-es.html"
+    },
+    {
+      "source": "/manifiestos/mexico-independiente/es",
+      "destination": "/social/manifiestos/mexico-independiente-es.html"
+    },
+    {
+      "source": "/manifiestos/la-mentira-que-manda/es",
+      "destination": "/social/manifiestos/la-mentira-que-manda-es.html"
+    },
+    {
+      "source": "/manifiestos/la-mentira-que-manda/en",
+      "destination": "/social/manifiestos/la-mentira-que-manda-en.html"
+    },
+    {
+      "source": "/manifiestos/la-mentira-que-manda/pt-BR",
+      "destination": "/social/manifiestos/la-mentira-que-manda-pt-BR.html"
+    },
+    {
+      "source": "/manifiestos/la-mentira-que-manda/fr",
+      "destination": "/social/manifiestos/la-mentira-que-manda-fr.html"
+    },
+    {
+      "source": "/manifiestos/la-mentira-que-manda/de",
+      "destination": "/social/manifiestos/la-mentira-que-manda-de.html"
+    },
+    {
+      "source": "/manifiestos/la-mentira-que-manda/it",
+      "destination": "/social/manifiestos/la-mentira-que-manda-it.html"
+    },
+    {
+      "source": "/manifiestos/la-mentira-que-manda/ru",
+      "destination": "/social/manifiestos/la-mentira-que-manda-ru.html"
+    },
+    {
+      "source": "/manifiestos/la-mentira-que-manda/zh-Hans",
+      "destination": "/social/manifiestos/la-mentira-que-manda-zh-Hans.html"
+    },
+    {
+      "source": "/manifiestos/la-mentira-que-manda/ar",
+      "destination": "/social/manifiestos/la-mentira-que-manda-ar.html"
+    },
+    {
+      "source": "/manifiestos/la-mentira-que-manda/he",
+      "destination": "/social/manifiestos/la-mentira-que-manda-he.html"
+    },
+    {
+      "source": "/static/(.*)",
+      "destination": "/static/$1"
+    },
+    {
+      "source": "/social/(.*)",
+      "destination": "/social/$1"
+    },
+    {
+      "source": "/manifest.json",
+      "destination": "/manifest.json"
+    },
+    {
+      "source": "/favicon.ico",
+      "destination": "/favicon.ico"
+    },
+    {
+      "source": "/robots.txt",
+      "destination": "/robots.txt"
+    },
+    {
+      "source": "/(.*)",
+      "destination": "/index.html"
+    }
+  ],
+  "redirects": [
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "host",
+          "value": "manifiesto\\.ciudadan\\.org"
+        }
+      ],
+      "destination": "/manifiestos",
+      "permanent": false
+    },
+    {
+      "source": "/manifiesto",
+      "has": [
+        {
+          "type": "host",
+          "value": "manifiesto\\.ciudadan\\.org"
+        }
+      ],
+      "destination": "/manifiestos",
+      "permanent": false
+    }
+  ],
+  "buildCommand": "npm run build && node tools/build-manifiestos-social.cjs"
 }
