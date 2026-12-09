@@ -25,13 +25,25 @@
   {
     "id": "mexico-independiente",
     "label": "Segunda parte · México",
-    "title": "Manifiesto México Independiente 2027",
-    "subtitle": "La independencia también se construye.",
+    "title": "Manifiesto para México 2027",
+    "subtitle": "Puros Independientes.mx · Volumen II · Trece principios y plan de acción",
     "author": "",
     "description": "La dimensión política de la propuesta en México: participación ciudadana, organización colectiva y candidaturas verdaderamente independientes. Una invitación a conocer el proyecto Independientes.mx y participar en la vida pública.",
     "cover": "portadas/independientes.webp",
     "multilingual": false,
-    "editions": [],
+    "editions": [
+      {
+        "lang": "es",
+        "label": "Español",
+        "title": "Manifiesto para México 2027",
+        "pdf": "pdf/mexico-independiente-es.pdf",
+        "cover": "portadas/independientes.webp",
+        "pages": 20,
+        "bytes": 1971572,
+        "dir": "ltr",
+        "sha256": "3a07335d16beda40d28042fe3bdeab16269d96bd3e850bec987212c1492f68a3"
+      }
+    ],
     "external": "https://independientes.mx/",
     "back": "portadas/independientes-reverso.webp"
   },
