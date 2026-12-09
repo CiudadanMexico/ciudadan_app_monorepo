@@ -42,6 +42,34 @@ import { FoodCartProvider } from './Contexts/FoodCartContext.jsx';
     }
   } catch (e) { /* no-op */ }
 })();
+
+const ES_DOMINIO_MANIFIESTOS =
+  !Capacitor.isNativePlatform() &&
+  window.location.hostname === 'manifiesto.ciudadan.org';
+
+const esRutaManifiestos = (path) =>
+  path === '/manifiestos' || path.startsWith('/manifiestos/');
+
+const destinoCiudadan = ({ pathname, search, hash }) =>
+  `https://ciudadan.org${pathname}${search}${hash}`;
+
+let redireccionInicialManifiestos = false;
+
+if (ES_DOMINIO_MANIFIESTOS) {
+  const { pathname, search, hash } = window.location;
+
+  if (['/', '/manifiesto', '/manifiesto/'].includes(pathname)) {
+    window.history.replaceState(
+      window.history.state,
+      '',
+      `/manifiestos${search}${hash}`
+    );
+  } else if (!esRutaManifiestos(pathname)) {
+    redireccionInicialManifiestos = true;
+    window.location.replace(destinoCiudadan(window.location));
+  }
+}
+
 const ROUTER_BASE = window.location.pathname.indexOf('/ciudadan_app_monorepo') === 0 ? '/ciudadan_app_monorepo' : undefined;
 
 const domain = process.env.REACT_APP_AUTH0_DOMAIN;
@@ -55,6 +83,20 @@ const scope = process.env.REACT_APP_AUTH0_SCOPES ?? "openid profile email offlin
 const AppWrapper = () => {
   const { isLoading } = useAuth0();
   const location = useLocation();
+
+  const destinoExterno =
+    ES_DOMINIO_MANIFIESTOS && !esRutaManifiestos(location.pathname)
+      ? destinoCiudadan(location)
+      : '';
+
+  React.useLayoutEffect(() => {
+    if (destinoExterno) {
+      window.location.replace(destinoExterno);
+    }
+  }, [destinoExterno]);
+
+  if (destinoExterno) return null;
+
 
   const hostname = window.location.hostname;
   const dominiosPrelanzamiento = [
@@ -211,4 +253,6 @@ const appElement = auth0ConfigValida() ? (
   <ErrorConfigAuth0 />
 );
 
-root.render(appElement);
+if (!redireccionInicialManifiestos) {
+  root.render(appElement);
+}
